@@ -51,7 +51,6 @@
     ['Content quality checks', 'no placeholder or instruction text', 'a a n a n n'],
     ['Colour and contrast checks', 'readable text on every background', 'a a n a n n'],
     ['Build summary', 'what was built and what was left out', 'a a a a a n'],
-    ['Insight review', 'written health review of a project', 'a b n a a n'],
     ['Panel and tools'],
     ['Voice prompts', 'Chrome and Edge', 'a a n a n n'],
     ['Attach images, PDFs and documents', 'as context for a build or an edit', 'a a a a n n'],
@@ -96,9 +95,9 @@
     body.appendChild(tr);
   });
 
-  // Platform coverage: meters and the info popup are drawn from coverage_details.js (generated from the coverage matrices by
-  // tools/overview/gen_coverage_details.mjs), so every count equals the length of the lists behind it.
-  var DETAILS = window.TITAN_COVERAGE_DETAILS;
+  // Platform coverage: meters and the info popup are drawn from coverage_details.js (generated from the
+  // coverage matrices by tools/overview/gen_coverage_details.mjs in the extension repo), so every count equals the length of the lists behind it. Rendered once the data file is loaded.
+  function renderCoverage(DETAILS) {
   var CARDS = [
     { key: 'web', title: 'FormTitan WEB', meters: 'meters-web', unverified: false },
     { key: 'nb', title: 'New builder', meters: 'meters-nb', unverified: true },
@@ -193,9 +192,10 @@
   document.getElementById('cov-f1-partial').textContent = DETAILS.f1.rows.map(function (r, i) {
     return r.partly.length + ' ' + ['elements', 'rule actions', 'operators', 'calculations', 'settings tabs', 'integrations'][i];
   }).join(', ');
+  }
 
   // Element explorer. Per palette category: "Type:s" where s = y built by AI, s built in some routes only, h add by hand.
-  var EL_WEB = {"Containers":"Accordion:y CarouselContainer:y DrawerEl:y Modal:y MultiStepper:y RepeatAutoFit:y Scroll:h Section:y Stack:y Stepper:y Tab:y TwoSideSection:h","Widget":"AddressFinder:h Badge:y BarcodeGenerator:h BarcodeReader:h Breadcrumb:y Capture:h Counter:y DateRange:h DiffViewer:h ExternalLookup:h FileViewer:s GoogleMap:s InteractiveDocument:h Kanban:h PageSearch:h Progress:y Scheduler:h SmartVLoginForm:h SmartVOtpForm:y Spreadsheet:h Stripe:s TablePricing:h TextReview:h Ticker:y Tracker:y TreeView:h VerticalCard:y infoBox:h","Media":"Animation:h ExtendedGallery:y Image:y ImageAnnotator:h InteractiveImage:y TestimonialsCarousel:y Vimeo:s YouTube:s galleryCarousel:y galleryGrid:y iframe:y","Survey":"CES:h ImageChoice:y Matrix:y Range:y Ranking:h Rating:y StarRating:y SurveyList:h TextCounter:y YesNo:h","Forms and inputs":"Form:y FormField:y CircleSlider:y Search:y ContinualForm:h titanForm:h GenieForm:h","Text, buttons and shapes":"Button:y Link:y Typography:y ItemList:h Line:y Svg:y Strip:y Component:y","Tables and charts":"PowerTable:y list:y table:y chart:h","Not in palette":"Banner:h ECommerceCartIcon:y ECommerceCatalogue:h ECommerceCategories:h ECommerceProduct:y ECommerceRelatedProducts:y FlexStrip:h PageConditionalForm:h Widget:y"};
+  var EL_WEB = {"Containers":"Accordion:y CarouselContainer:y DrawerEl:y Modal:y MultiStepper:y RepeatAutoFit:y Scroll:h Section:y Stack:y Stepper:y Tab:y TwoSideSection:h","Widget":"AddressFinder:h Badge:y BarcodeGenerator:h BarcodeReader:h Breadcrumb:y Capture:h Counter:y DateRange:h DiffViewer:h ExternalLookup:h FileViewer:s GoogleMap:s InteractiveDocument:h Kanban:h PageSearch:h Progress:y Scheduler:h SmartVLoginForm:h SmartVOtpForm:y Spreadsheet:h Stripe:s TablePricing:h TextReview:h Ticker:y Tracker:y TreeView:h VerticalCard:y infoBox:h","Media":"Animation:h ExtendedGallery:y Image:y ImageAnnotator:h InteractiveImage:y TestimonialsCarousel:y Vimeo:s YouTube:s galleryCarousel:y galleryGrid:y iframe:y","Survey":"CES:h ImageChoice:y Matrix:y Range:y Ranking:h Rating:y StarRating:y SurveyList:h TextCounter:y YesNo:h","Forms and inputs":"Form:y FormField:y CircleSlider:y Search:y ContinualForm:h titanForm:h","Text, buttons and shapes":"Button:y Link:y Typography:y ItemList:h Line:y Svg:y Strip:y Component:y","Tables and charts":"PowerTable:y list:y table:y chart:h","Not in palette":"Banner:h ECommerceCartIcon:y ECommerceCatalogue:h ECommerceCategories:h ECommerceProduct:y ECommerceRelatedProducts:y FlexStrip:h PageConditionalForm:h Widget:y"};
   var EL_NB = {"Containers":"accordion:y footer:y form:y header:y stepper:y tabs:y","Text and buttons":"button-primary:y button-secondary:y info-box:h link:y typography-caption:y typography-heading:y typography-paragraph:y typography-subhead:y typography-title:y","Text inputs":"email-input:h text-input:y textarea:y url-input:h","Choices and pickers":"checkbox:y chip-selector:y radio-group:y dropdown:y lookup:y multi-select:y switch:y","Numbers and dates":"currency-input:y numeric-input:y range-slider:h date-picker:y date-range-picker:h datetime-picker:y inline-date-range-picker:h time-picker:y","Other inputs":"file-upload-input:y phone:y signature:y","Commerce and media":"add-extras:y cart-button:y cart-lines:y category-menu:y file-viewer:y gallery-carousel:y google-map:y icon:y iframe:y image:y line:y order-summary:y product-card:y product-carousel:y product-detail:y product-grid:y quick-cart:y quick-view:y stripe:y table-view:y testimonial-carousel:y vimeo:y youtube:y","Structure":"nav:y page:y password-input:y repeat:y section:y stack:y submit-button:y"};
   var EX_LABEL = { y: ['a', 'Built by AI'], s: ['b', 'Some routes'], h: ['n', 'Add by hand'] };
   var exState = { t: 'web', q: '', f: 'all' };
@@ -304,4 +304,13 @@
   document.getElementById('hist-a').addEventListener('change', function (e) { histState.a = e.target.value; renderHistory(); });
   document.getElementById('hist-int').addEventListener('change', function (e) { histState.hideInternal = e.target.checked; renderHistory(); });
 
+
+  // The coverage table is a static data file of this repo (coverage_details.js, loaded before this script); without it show one clear message instead of the meters.
+  var coverageDetails = window.TITAN_COVERAGE_DETAILS;
+  if (coverageDetails) {
+    renderCoverage(coverageDetails);
+  } else {
+    var note = document.getElementById('cov-web-date');
+    if (note) note.textContent = 'Coverage data is not loaded. Reload the page.';
+  }
 })();
