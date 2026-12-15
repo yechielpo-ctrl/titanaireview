@@ -550,6 +550,7 @@ window.TITAN_COVERAGE_DETAILS = {
      "Add options or items",
      "Add a portal view",
      "Replace a colour everywhere",
+     "Fix contrast",
      "Move an element",
      "Change element settings",
      "Remove an element",
@@ -563,8 +564,10 @@ window.TITAN_COVERAGE_DETAILS = {
      "Change a variable",
      "Change element style",
      "Change the theme",
+     "Unwrap row",
      "Change a rule",
-     "Update element settings"
+     "Update element settings",
+     "Wrap row"
     ],
     "planned": [],
     "partly": [],
@@ -576,7 +579,7 @@ window.TITAN_COVERAGE_DETAILS = {
   ]
  },
  "nb": {
-  "measured": "Dec 8, 2026",
+  "measured": "Dec 10, 2026",
   "rows": [
    {
     "label": "Elements",
@@ -668,7 +671,6 @@ window.TITAN_COVERAGE_DETAILS = {
     "covered": [
      "Accordion",
      "Show, hide and change elements",
-     "Calculate",
      "Condition",
      "Delay",
      "Finish the flow",
@@ -691,6 +693,7 @@ window.TITAN_COVERAGE_DETAILS = {
     "planned": [
      "Animation",
      "Break",
+     "Calculate",
      "Confirmation dialog",
      "Continue",
      "Continual form actions",
@@ -1006,9 +1009,12 @@ window.TITAN_COVERAGE_DETAILS = {
     ],
     "planned": [
      "Add a portal view",
+     "Fix contrast",
      "Change the project-wide style",
      "Change repeat settings",
-     "Change the theme"
+     "Change the theme",
+     "Unwrap row",
+     "Wrap row"
     ],
     "partly": [],
     "byHand": [],
